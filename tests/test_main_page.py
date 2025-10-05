@@ -60,10 +60,7 @@ class TestMainPageCounters:
         counter = main_page.check_ingredient_counter(type)
         main_page.add_ingredient(type)
         counter_new = main_page.check_ingredient_counter(type)
-        if type == types[0]:
-            assert counter == '0' and counter_new == '2'
-        else:
-            assert counter == '0' and counter_new == '1'
+        assert counter == i_behaviour[type][0] and counter_new == i_behaviour[type][1]
 
     @allure.title('Проверка счетчика при добавлении еще одного ингредиента')
     @allure.description('Проверяем, что для булок не изменяется 2, а для соуса и начинки с 1 на 2')
@@ -74,8 +71,5 @@ class TestMainPageCounters:
         counter = main_page.check_ingredient_counter(type)
         main_page.add_ingredient(type)
         counter_new = main_page.check_ingredient_counter(type)
-        if type == types[0]:
-            assert counter == '2' and counter_new == '2'
-        else:
-            assert counter == '1' and counter_new == '2'
+        assert counter == i_behaviour[type][1] and counter_new == i_behaviour[type][2]
             

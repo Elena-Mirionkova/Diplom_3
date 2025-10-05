@@ -2,6 +2,7 @@ import allure
 from pages.base_page import *
 from data import *
 from locators.main_page_locators import *
+from urls import *
 
 class MainPage(BasePage):
 
@@ -23,12 +24,7 @@ class MainPage(BasePage):
 
     @allure.step('Клик на ингредиент {type}')
     def click_ingredient(self, type):
-        if type == types[0]:
-            self.click_on_element(MainPageLocators.bulka)
-        elif type == types[1]:
-            self.click_on_element(MainPageLocators.sous)
-        elif type == types[2]:
-            self.click_on_element(MainPageLocators.filling)
+        self.click_on_element(MainPageLocators.ingredient(type))
     
     @allure.step('Проверка показа окна с деталями')
     def check_details_displayed(self):
@@ -47,24 +43,12 @@ class MainPage(BasePage):
     
     @allure.step('Добавить Ингредиент {type} в бургер')
     def add_ingredient(self, type):
-        if type == types[0]:
-            self.wait_for_element_visible(MainPageLocators.bulka)
-            self.drag_and_drop_element(MainPageLocators.bulka, MainPageLocators.burger)
-        elif type == types[1]:
-            self.scroll_to_element(MainPageLocators.sous)
-            self.drag_and_drop_element(MainPageLocators.sous, MainPageLocators.burger)
-        elif type == types[2]:
-            self.scroll_to_element(MainPageLocators.filling)
-            self.drag_and_drop_element(MainPageLocators.filling, MainPageLocators.burger)
+        self.wait_for_element_visible(MainPageLocators.ingredient(type))
+        self.drag_and_drop_element(MainPageLocators.ingredient(type), MainPageLocators.burger)
   
     @allure.step('Проверить счетчик ингредиента {type}')
     def check_ingredient_counter(self, type):
-        if type == types[0]:
-            counter = self.get_text_from_element(MainPageLocators.bulka_counter)
-        elif type == types[1]:
-            counter = self.get_text_from_element(MainPageLocators.sous_counter)
-        elif type == types[2]:
-            counter = self.get_text_from_element(MainPageLocators.filling_counter)
+        counter = self.get_text_from_element(MainPageLocators.ingredient_counter(type))
         return counter
     
     @allure.step('Клик на кнопку Создать заказ')

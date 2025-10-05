@@ -2,6 +2,7 @@ import pytest
 from selenium import webdriver
 from pages.auth_page import *
 from data import *
+from urls import *
 from locators.main_page_locators import *
 
 @pytest.fixture(params=["Chrome", "Firefox"])

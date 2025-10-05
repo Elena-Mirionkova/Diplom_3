@@ -10,18 +10,14 @@ class OrderPage(BasePage):
     def wait_overlay_hidden(self):
         self.wait_for_element_hide(OrderPageLocators.window_overlay)
 
-    @allure.step('Ожидание загрузки счетчиков')
-    def wait_counters_loaded(self):
-        self.wait_loading_of_element(OrderPageLocators.all_time_counter)
-        self.wait_loading_of_element(OrderPageLocators.today_counter)
+    @allure.step('Ожидание загрузки счетчика')
+    def wait_counters_loaded(self, counter_type):
+        self.wait_loading_of_element(OrderPageLocators.order_counter[counter_type])
 
-    @allure.step('Прочитать Количество выполнено за все время')
-    def get_count_all_time(self):
-        return self.get_text_from_element(OrderPageLocators.all_time_counter)
+    @allure.step('Прочитать Количество выполненных заказов')
+    def get_counter(self, counter_type):
+        return self.get_text_from_element(OrderPageLocators.order_counter[counter_type])
         
-    @allure.step('Прочитать Количество выполнено за сегодня')
-    def get_count_today(self):
-        return self.get_text_from_element(OrderPageLocators.today_counter)
     
     @allure.step('Проверка, что Заказ в работе')
     def check_order_in_progress(self, order_number):
