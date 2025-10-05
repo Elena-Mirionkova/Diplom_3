@@ -1,0 +1,6 @@
+/__pycache__
+/.pytest_cache
+/.vscode
+/locators/__pycache__
+/pages/__pycache__
+/tests/__pycache__
